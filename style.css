@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, serif;
+    /* Elegant serif for romance */
+}
+
+body {
+    background: linear-gradient(180deg, #1a0a13 0%, #2d112b 100%);
+    color: #fff0f5;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: 
+        linear-gradient(to bottom, rgba(60,0,40,0.55), rgba(30,0,20,0.85)),
+        url("img/1.jpeg")
+        center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Video backgrounds are not set via CSS background-image.
+       Instead, place a <video> element absolutely inside .hero, behind content. 
+       Example HTML structure:
+
+       <section class="hero">
+         <video class="hero-bg" autoplay muted loop playsinline>
+           <source src="img/8.mp4" type="video/mp4" />
+         </video>
+         <!-- .glass and other content here -->
+       </section>
+    */
+
+    /* Add this to your CSS for the video background: */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(255,182,193,0.25) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glass {
+    background: rgba(40, 10, 30, 0.72);
+    backdrop-filter: blur(24px) saturate(140%);
+    border: 1.5px solid rgba(255,182,193,0.13);
+    padding: 80px 70px;
+    border-radius: 40px;
+    text-align: center;
+    max-width: 560px;
+    box-shadow: 0 50px 100px 0 rgba(60,0,40,0.55), 0 0 0 2px rgba(255,182,193,0.07) inset;
+    position: relative;
+    z-index: 2;
+}
+
+.glass h1 {
+    font-size: 3.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: #ffd6e0;
+    text-shadow: 0 2px 24px #ffb3c1, 0 1px 0 #fff;
+    font-family: 'Playfair Display', serif;
+}
+
+.glass p {
+    opacity: 0.92;
+    font-size: 1.18rem;
+    color: #fff0f5;
+    font-family: 'Inter', sans-serif;
+}
+
+button {
+    margin-top: 44px;
+    padding: 18px 54px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5a7a 0%, #ffb3c1 100%);
+    color: #fff;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.4,2,.6,1), box-shadow 0.25s cubic-bezier(.4,2,.6,1);
+    box-shadow: 0 16px 40px rgba(255,90,122,0.38), 0 2px 8px rgba(255,255,255,0.08) inset;
+    letter-spacing: 0.04em;
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, transparent 100%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 24px 60px rgba(255,90,122,0.55), 0 2px 12px rgba(255,255,255,0.12) inset;
+    background: linear-gradient(135deg, #ff7a95 0%, #ffd6e0 100%);
+}
+
+/* LETTER */
+.letter {
+    max-width: 900px;
+    margin: 160px auto;
+    text-align: center;
+    padding: 30px 32px;
+    background: rgba(40, 10, 30, 0.38);
+    border-radius: 32px;
+    box-shadow: 0 8px 40px rgba(255,182,193,0.08);
+    border: 1px solid rgba(255,182,193,0.09);
+}
+
+.letter h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    color: #ffb3c1;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 18px #ffb3c1, 0 1px 0 #fff;
+}
+
+.letter p {
+    font-size: 1.18rem;
+    opacity: 0.93;
+    margin-bottom: 22px;
+    color: #fff0f5;
+}
+
+.letter span {
+    display: block;
+    margin-top: 44px;
+    opacity: 0.75;
+    font-style: italic;
+    color: #ffd6e0;
+    font-family: 'Playfair Display', serif;
+}
+
+/* GALLERY */
+.gallery {
+    padding: 140px 7%;
+    background: linear-gradient(180deg, rgba(255,182,193,0.04) 0%, transparent 100%);
+    border-radius: 32px;
+}
+
+.gallery h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 70px;
+    color: #ffd6e0;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 18px #ffb3c1, 0 1px 0 #fff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 36px;
+}
+
+.grid img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 32px;
+    border: 2px solid rgba(255,182,193,0.13);
+    transition: transform 0.5s cubic-bezier(.4,2,.6,1), box-shadow 0.5s cubic-bezier(.4,2,.6,1);
+    box-shadow: 0 36px 80px rgba(255,182,193,0.13), 0 8px 32px rgba(60,0,40,0.25);
+    filter: saturate(1.08) brightness(1.08);
+}
+
+.grid img:hover {
+    transform: scale(1.06) rotate(-1deg);
+    box-shadow: 0 48px 120px rgba(255,182,193,0.22), 0 12px 40px rgba(60,0,40,0.32);
+    filter: saturate(1.18) brightness(1.13);
+}
+
+/* VIDEOS */
+.videos {
+    padding: 140px 7%;
+    text-align: center;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,182,193,0.04) 100%);
+    border-radius: 32px;
+}
+
+.videos h2 {
+    font-size: 2.4rem;
+    margin-bottom: 60px;
+    color: #ffd6e0;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 18px #ffb3c1, 0 1px 0 #fff;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 48px;
+}
+
+video {
+    width: 100%;
+    border-radius: 32px;
+    box-shadow: 0 36px 80px rgba(255,182,193,0.13), 0 8px 32px rgba(60,0,40,0.25);
+    border: 2px solid rgba(255,182,193,0.13);
+    background: #1a0a13;
+}
+
+/* FINAL */
+.final {
+    padding: 180px 32px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255,182,193,0.04) 0%, transparent 100%);
+    border-radius: 32px;
+}
+
+.final h2 {
+    font-size: 2.6rem;
+    margin-bottom: 32px;
+    color: #ffd6e0;
+    font-family: 'Playfair Display', serif;
+    text-shadow: 0 2px 18px #ffb3c1, 0 1px 0 #fff;
+}
+
+.final p {
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.92;
+    color: #fff0f5;
+    font-size: 1.18rem;
+}
+
+.heart {
+    font-size: 3.6rem;
+    margin-top: 44px;
+    color: #ff5a7a;
+    text-shadow: 0 2px 24px #ffb3c1, 0 1px 0 #fff;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1);}
+    10%, 30% { transform: scale(1.18);}
+    20%, 40% { transform: scale(0.95);}
+    50% { transform: scale(1.12);}
+}
+
+/* FADE ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.2s cubic-bezier(.4,2,.6,1), transform 1.2s cubic-bezier(.4,2,.6,1);
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
