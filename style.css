@@ -18,7 +18,7 @@ body {
     height: 100vh;
     background: 
         linear-gradient(to bottom, rgba(60,0,40,0.55), rgba(30,0,20,0.85)),
-        url("img/1.jpeg")
+        url("img/5.jpeg")
         center/cover no-repeat;
     display: flex;
     justify-content: center;
@@ -61,6 +61,12 @@ body {
     box-shadow: 0 50px 100px 0 rgba(60,0,40,0.55), 0 0 0 2px rgba(255,182,193,0.07) inset;
     position: relative;
     z-index: 2;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 60px 120px 0 rgba(60,0,40,0.65), 0 0 0 2px rgba(255,182,193,0.12) inset;
 }
 
 .glass h1 {
@@ -249,14 +255,45 @@ video {
     margin-top: 44px;
     color: #ff5a7a;
     text-shadow: 0 2px 24px #ffb3c1, 0 1px 0 #fff;
-    animation: heartbeat 1.5s infinite;
+    animation: celebration 2s infinite;
 }
 
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1);}
-    10%, 30% { transform: scale(1.18);}
-    20%, 40% { transform: scale(0.95);}
-    50% { transform: scale(1.12);}
+@keyframes celebration {
+    0%, 100% { transform: scale(1) rotate(0deg);}
+    25% { transform: scale(1.2) rotate(-5deg);}
+    50% { transform: scale(1.1) rotate(5deg);}
+    75% { transform: scale(1.15) rotate(-3deg);}
+}
+
+/* Modern enhancements */
+@media (max-width: 768px) {
+    .glass {
+        padding: 60px 40px;
+        margin: 0 20px;
+    }
+    
+    .glass h1 {
+        font-size: 2.8rem;
+    }
+    
+    .letter {
+        margin: 120px 20px;
+        padding: 40px 24px;
+    }
+    
+    .gallery, .videos {
+        padding: 100px 5%;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+    }
+    
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
 }
 
 /* FADE ANIMATION */
